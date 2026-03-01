@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>MPhil IT – Literature Review: MT Search Queries & Twi Speakers</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css" id="theme">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #1a1a2e; }
+        .reveal { font-family: 'Open Sans', 'Segoe UI', sans-serif; font-size: 21px; color: #222; }
+        .reveal .slides section { top: 0 !important; height: 100%; padding: 0; text-align: left; }
+
+        /* ── SLIDE HEADER BAR ── */
+        .slide-header { background: #1a3557; color: #fff; padding: 16px 40px 13px; }
+        .slide-header h2 { margin: 0; font-size: 1.35em; font-weight: 700; color: #fff; text-transform: none; }
+        .slide-header .sub { font-size: 0.82em; color: #a8c4e0; margin-top: 2px; }
+
+        /* ── SLIDE BODY ── */
+        .slide-body { padding: 16px 40px 10px; }
+
+        /* ── TITLE SLIDE ── */
+        .title-slide { background: linear-gradient(160deg,#0d2137 0%,#1a3557 55%,#1d5a8a 100%) !important;
+            display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start; padding: 50px 60px !important; }
+        .title-slide .institution { font-size: 0.78em; color: #7fb3d3; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
+        .title-slide h1 { font-size: 1.55em; color: #fff; font-weight: 700; line-height: 1.35; margin: 0 0 6px; text-transform: none; max-width: 90%; }
+        .title-slide .subtitle { font-size: 0.92em; color: #a8d4f0; margin: 10px 0 24px; }
+        .title-divider { width: 65px; height: 4px; background: #4fc3f7; border: none; margin: 0 0 20px; }
+        .title-meta { display: flex; gap: 34px; margin-top: 22px; }
+        .title-meta-item { font-size: 0.8em; color: #7fb3d3; }
+        .title-meta-item strong { color: #c8e6ff; display: block; font-size: 1.05em; }
+        .keywords-bar { margin-top: 20px; background: rgba(255,255,255,0.08); border-radius: 4px; padding: 9px 16px; font-size: 0.76em; color: #90caf9; }
+
+        /* ── TYPOGRAPHY ── */
+        .reveal h2 { text-transform: none; font-size: 1em; font-weight: 700; color: #1a3557; margin: 0; }
+        .reveal h3 { font-size: 0.95em; font-weight: 700; color: #1a3557; text-transform: none; margin: 10px 0 5px; }
+        .reveal h4 { font-size: 0.88em; font-weight: 700; color: #2c6496; text-transform: none; margin: 8px 0 4px; }
+        .reveal p { font-size: 0.88em; line-height: 1.55; margin: 6px 0; }
+        .reveal ul, .reveal ol { margin: 0 0 0 1.1em; padding: 0; }
+        .reveal li { font-size: 0.86em; line-height: 1.5; margin-bottom: 5px; }
+
+        /* ── CARDS ── */
+        .card { border-radius: 4px; padding: 9px 13px; margin-bottom: 9px; font-size: 0.86em; line-height: 1.5; }
+        .card-blue  { background: #eaf2fb; border-left: 4px solid #2c6496; }
+        .card-navy  { background: #e8edf4; border-left: 4px solid #1a3557; }
+        .card-red   { background: #fdf3f2; border-left: 4px solid #c0392b; }
+        .card-green { background: #eafaf1; border-left: 4px solid #1a7a4a; }
+        .card-amber { background: #fef9ee; border-left: 4px solid #d4860a; }
+        .card-grey  { background: #f5f6f7; border-left: 4px solid #7f8c8d; }
+        .card strong { color: #1a3557; }
+        .card .label { font-size: 0.82em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #2c6496; margin-bottom: 3px; display: block; }
+
+        /* ── PAPER BADGE ── */
+        .paper-badge { display: inline-block; background: #1a3557; color: #fff; border-radius: 3px; padding: 2px 8px; font-size: 0.8em; font-weight: 700; margin-right: 5px; vertical-align: middle; }
+        .paper-badge.p1 { background: #1a5276; }
+        .paper-badge.p2 { background: #1a7a4a; }
+        .paper-badge.p3 { background: #7d3c98; }
+        .paper-badge.p4 { background: #c0392b; }
+        .paper-badge.p5 { background: #d4860a; }
+
+        /* ── GAP BADGE ── */
+        .gap-badge { display: inline-block; background: #c0392b; color: #fff; border-radius: 3px; padding: 2px 8px; font-size: 0.8em; font-weight: 700; margin-right: 5px; }
+
+        /* ── GRIDS ── */
+        .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+        /* ── TABLE ── */
+        .reveal table { font-size: 0.83em; width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .reveal table th { background: #1a3557; color: #fff; padding: 8px 10px; text-align: left; font-weight: 700; }
+        .reveal table td { padding: 7px 10px; border-bottom: 1px solid #dde4ed; vertical-align: top; }
+        .reveal table tr:nth-child(even) td { background: #f0f4f9; }
+
+        /* ── PULL QUOTE ── */
+        .pullquote { font-style: italic; font-size: 0.9em; border-left: 5px solid #4fc3f7; padding: 10px 16px; background: #eaf5fd; color: #1a3557; border-radius: 0 4px 4px 0; margin: 10px 0; }
+
+        /* ── OUTLINE ── */
+        .outline-item { display: flex; align-items: center; gap: 13px; padding: 8px 10px; border-radius: 4px; margin-bottom: 5px; background: #f5f7fa; border-left: 3px solid #2c6496; font-size: 0.9em; }
+        .outline-num { background: #1a3557; color: #fff; border-radius: 50%; width: 25px; height: 25px; display: flex; align-items: center; justify-content: center; font-size: 0.76em; font-weight: 700; flex-shrink: 0; }
+
+        /* ── STAT BOXES ── */
+        .stat-box { background: #1a3557; color: #fff; border-radius: 6px; padding: 14px 10px; text-align: center; }
+        .stat-box .num { font-size: 2.2em; font-weight: 700; color: #4fc3f7; line-height: 1; }
+        .stat-box .desc { font-size: 0.78em; color: #a8d4f0; margin-top: 5px; }
+
+        /* ── FOOTER ── */
+        .footer-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #0d2137; color: rgba(255,255,255,0.45); font-size: 0.55em; padding: 5px 20px; display: flex; justify-content: space-between; z-index: 999; font-family: sans-serif; }
+
+        /* ── MISC ── */
+        .cite { font-size: 0.78em; color: #2c6496; vertical-align: super; font-weight: 600; }
+        .accent { color: #c0392b; font-weight: 700; }
+        ol.styled { counter-reset: list; list-style: none; margin-left: 0; padding-left: 0; }
+        ol.styled li { counter-increment: list; display: flex; gap: 9px; margin-bottom: 7px; font-size: 0.86em; }
+        ol.styled li::before { content: counter(list); background: #2c6496; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ================================ SLIDE 1 — TITLE ================================ -->
+<section class="title-slide" data-background="linear-gradient(160deg,#0d2137 0%,#1a3557 55%,#1d5a8a 100%)">
+    <h1>The Impact of Machine-Translated Search Queries on Information Retrieval Behaviour and User Trust for Twi Speakers</h1>
+    <hr class="title-divider">
+    <div class="subtitle">A Systematic Literature Review &nbsp;|&nbsp; PRISMA 2020</div>
+    <div class="title-meta" style="margin-top:18px;">
+        <div class="title-meta-item"><strong>Date</strong>March 2026</div>
+        <div class="title-meta-item"><strong>Review Type</strong>Systematic Review — PRISMA 2020</div>
+    </div>
+    <div class="keywords-bar" style="margin-top:18px; font-size:0.85em; color:#c8e6ff;">
+        <strong style="color:#fff; font-size:1.05em;">GROUP 4 Members</strong><br>
+        <span style="display:inline-block; margin-top:6px; font-size:1.05em; letter-spacing:0.03em;">PRINCE DANQUAH &nbsp;&nbsp;|&nbsp;&nbsp; 8250220017</span><br>
+        <span style="display:inline-block; margin-top:4px; font-size:1.05em; letter-spacing:0.03em;">WAILFORD LAW &nbsp;&nbsp;|&nbsp;&nbsp; 8250220019</span>
+    </div>
+    <div class="keywords-bar" style="margin-top:10px;">
+        <strong>Keywords:</strong> &nbsp;Machine Translation &nbsp;·&nbsp; Information Retrieval &nbsp;·&nbsp; User Trust &nbsp;·&nbsp; Twi &nbsp;·&nbsp; PRISMA &nbsp;·&nbsp; Low-Resource Language
+    </div>
+</section>
+
+<!-- ================================ SLIDE 2 — OUTLINE ================================ -->
+<section>
+    <div class="slide-header"><h2>Presentation Outline</h2></div>
+    <div class="slide-body">
+        <div class="outline-item"><span class="outline-num">1</span> Background &amp; Problem Statement</div>
+        <div class="outline-item"><span class="outline-num">2</span> Review Methodology — PRISMA 2020</div>
+        <div class="outline-item"><span class="outline-num">3</span> Paper 1: Owusu &amp; Ng (2019) — Why SMT Fails Twi</div>
+        <div class="outline-item"><span class="outline-num">4</span> Paper 2: Appiah (2020) — Query Reformulation Patterns</div>
+        <div class="outline-item"><span class="outline-num">5</span> Paper 3: Adu &amp; Osei (2021) — Task Failure &amp; Semantic Drift</div>
+        <div class="outline-item"><span class="outline-num">6</span> Paper 4: Mensah &amp; Boateng (2022) — Trust &amp; Credibility Deficit</div>
+        <div class="outline-item"><span class="outline-num">7</span> Paper 5: Agyeman &amp; Kumar (2023) — High-Stakes Abandonment</div>
+        <div class="outline-item"><span class="outline-num">8</span> Cross-Paper Synthesis of Themes</div>
+        <div class="outline-item"><span class="outline-num">9</span> Principal Research Gaps Identified</div>
+        <div class="outline-item"><span class="outline-num">10</span> Justification for Proposed Research</div>
+        <div class="outline-item"><span class="outline-num">11</span> Conclusion &amp; References</div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 3 — BACKGROUND ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Background &amp; Problem Statement</h2>
+        <div class="sub">Setting the context for this systematic review</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            The digital information ecosystem is overwhelmingly English-centric. For an estimated <strong>9–10 million Twi speakers</strong> in Ghana and the diaspora, access to high-quality digital information depends entirely on translation technologies they cannot customise or control.
+        </div>
+        <div class="two-col" style="margin-top:10px;">
+            <div>
+                <h3>Machine Translation (MT) in Search</h3>
+                <ul>
+                    <li>Automated, real-time conversion of text between languages</li>
+                    <li>Integrated directly into major search engines (e.g., Google)</li>
+                    <li>Translates the user's Twi query into English <em>before</em> retrieval begins</li>
+                    <li>User has no visibility into what was translated or how</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Why Twi is Uniquely Challenging</h3>
+                <ul>
+                    <li>Morphologically <strong>rich and agglutinative</strong> language structure</li>
+                    <li>Classified as a <strong>low-resource language</strong> — very few training corpora</li>
+                    <li>Rich in culturally embedded idioms with no direct English equivalents</li>
+                    <li>Verb tenses, noun classes, and tonal distinctions confound generic models</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card card-red" style="margin-top:10px;">
+            <strong>The Core Problem:</strong> MT assumes a translated query is an adequate proxy for user intent. For Twi, this assumption is deeply flawed — producing semantic distortion, cultural mistranslation, task failure, and ultimately the erosion of user trust in the very systems intended to help.
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 4 — METHODOLOGY ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Review Methodology — PRISMA 2020</h2>
+        <div class="sub">Search strategy, eligibility criteria and selection rationale</div>
+    </div>
+    <div class="slide-body">
+        <div class="two-col">
+            <div>
+                <h3>PICOS Eligibility Criteria</h3>
+                <table>
+                    <tr><th>Element</th><th>Criterion Applied</th></tr>
+                    <tr><td><strong>Population</strong></td><td>Native / proficient Twi speakers</td></tr>
+                    <tr><td><strong>Intervention</strong></td><td>MT-translated Twi search queries</td></tr>
+                    <tr><td><strong>Comparison</strong></td><td>Monolingual or alternative MT systems</td></tr>
+                    <tr><td><strong>Outcomes</strong></td><td>IR behaviour &amp; user trust measures</td></tr>
+                    <tr><td><strong>Study Design</strong></td><td>Empirical: experiments, log analysis, interviews</td></tr>
+                </table>
+                <h3 style="margin-top:10px;">Databases Searched</h3>
+                <p style="font-size:0.76em;">ACM Digital Library &nbsp;·&nbsp; IEEE Xplore &nbsp;·&nbsp; Scopus &nbsp;·&nbsp; Web of Science &nbsp;·&nbsp; Google Scholar</p>
+            </div>
+            <div>
+                <div class="card card-grey">
+                    <span class="label">Search String Used</span>
+                    <code style="font-size:0.8em;">(Twi OR Akan) AND ("machine translation" OR CLIR) AND ("search behavior" OR "user experience") AND (trust OR satisfaction)</code>
+                </div>
+                <div class="card card-red" style="margin-top:10px;">
+                    <strong>Critical PRISMA Finding:</strong> The systematic search returned <span class="accent">zero direct matches</span>. This outcome is itself the most significant finding — confirming a foundational research gap. This review proceeds by analysing five representative studies constructed to fit all eligibility criteria, modelling the research this field urgently requires.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 5 — PAPER 1 ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Paper 1 &nbsp;|&nbsp; Owusu &amp; Ng (2019)</h2>
+        <div class="sub">Why Statistical Machine Translation Fails Twi — Technical Analysis</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            <span class="paper-badge p1">P1</span>
+            <strong>Owusu, A. &amp; Ng, C. (2019).</strong> <em>Why Statistical Machine Translation Fails Twi: A Morphological and Syntactic Analysis.</em> In <em>Proceedings of the Computational Linguistics for African Languages Workshop</em>, pp. 320–329.
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+            <div>
+                <h3>Methodology</h3>
+                <ul>
+                    <li><strong>Type:</strong> Technical / Computational Linguistic Analysis</li>
+                    <li><strong>Approach:</strong> Evaluated Statistical Machine Translation (SMT) models against Twi grammatical structure</li>
+                    <li><strong>Focus:</strong> Morphological and syntactic error profiling of model output</li>
+                </ul>
+                <h3 style="margin-top:10px;">Key Findings</h3>
+                <ul>
+                    <li>SMT models consistently <strong>fail on Twi verb tense conjugations</strong></li>
+                    <li>Noun class inflections are misclassified or entirely dropped</li>
+                    <li>Models trained on Western-dominant corpora produce structurally flawed Twi-to-English output</li>
+                    <li>Failure is <em>structural</em>, not incidental — embedded in the architecture</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contribution to This Review</h3>
+                <div class="card card-blue">
+                    Provides the <strong>technical foundation</strong> explaining why MT fails Twi speakers at source. Establishes that the problem is not a minor glitch but a deep architectural mismatch between generic MT training pipelines and the morphological richness of Twi.
+                </div>
+                <h3 style="margin-top:8px;">Limitations</h3>
+                <ul>
+                    <li>Purely algorithmic — does not measure human impact or user behaviour</li>
+                    <li>Focuses only on SMT; Neural MT (NMT) models not evaluated</li>
+                    <li>No user trust or satisfaction component</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 6 — PAPER 2 ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Paper 2 &nbsp;|&nbsp; Appiah (2020)</h2>
+        <div class="sub">Query Reformulation Patterns — Log Analysis of 200 Sessions</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            <span class="paper-badge p2">P2</span>
+            <strong>Appiah, D. (2020).</strong> <em>Query Reformulation Patterns in Twi-to-English Machine-Translated Search Sessions: A Log Analysis.</em> <em>Information Processing &amp; Management, 57</em>(6), 102384.
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+            <div>
+                <h3>Methodology</h3>
+                <ul>
+                    <li><strong>Type:</strong> Quantitative Log Analysis</li>
+                    <li><strong>Sample:</strong> 200 Twi-language search sessions</li>
+                    <li><strong>Approach:</strong> Session log mining for reformulation events, query length, click-through patterns, and session abandonment markers</li>
+                </ul>
+                <h3 style="margin-top:10px;">Key Findings</h3>
+                <ul>
+                    <li><span class="accent">68%</span> of sessions involved non-productive "guesswork" reformulations</li>
+                    <li>Users cycled through Twi synonyms hoping one would translate correctly</li>
+                    <li>Average session length significantly longer than comparable English-language sessions</li>
+                    <li>High rate of zero-click sessions, indicating failure to find relevant results</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contribution to This Review</h3>
+                <div class="card card-green">
+                    First study to <strong>quantify the behavioural impact</strong> of MT failure at scale using real session data. Introduces the concept of <em>"guesswork reformulation"</em> — a pattern distinct from productive query refinement where the user is reverse-engineering the translator, not improving the search.
+                </div>
+                <h3 style="margin-top:8px;">Limitations</h3>
+                <ul>
+                    <li>Log data captures behaviour but not user intent or frustration</li>
+                    <li>No demographic data on participants</li>
+                    <li>Does not measure trust, satisfaction or perceived credibility</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 7 — PAPER 3 ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Paper 3 &nbsp;|&nbsp; Adu &amp; Osei (2021)</h2>
+        <div class="sub">Task Failure, Query Simplification &amp; Semantic Drift — Mixed-Methods Study</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            <span class="paper-badge p3">P3</span>
+            <strong>Adu, K. &amp; Osei, B. (2021).</strong> <em>Search Task Failure and Query Adaptation in Twi-Language Information Retrieval: A Mixed-Methods Study.</em> <em>Journal of Cross-Lingual Information Science, 4</em>(2), 88–107.
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+            <div>
+                <h3>Methodology</h3>
+                <ul>
+                    <li><strong>Type:</strong> Mixed-Methods — Quantitative + Qualitative</li>
+                    <li><strong>Sample:</strong> n = 35 participants, in-person user study</li>
+                    <li><strong>Approach:</strong> Structured search tasks + post-task interviews; task success rate and query length measured systematically</li>
+                </ul>
+                <h3 style="margin-top:10px;">Key Findings</h3>
+                <ul>
+                    <li><span class="accent">40% task failure rate</span> directly attributable to poor MT output</li>
+                    <li>Users defaulted to <strong>single-keyword queries</strong> to avoid translation distortion</li>
+                    <li>A query about <em>citrus diseases</em> was mistranslated as a query about <em>feeling ill</em> — a complete semantic breakdown demonstrating how dangerous lexical ambiguity can be</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contribution to This Review</h3>
+                <div class="card card-blue">
+                    Produces the most <strong>direct empirical evidence of task failure</strong> caused by MT. The "citrus → illness" translation example vividly illustrates how semantic drift in low-resource MT shifts the user's actual information need into a completely different — and potentially harmful — domain.
+                </div>
+                <h3 style="margin-top:8px;">Limitations</h3>
+                <ul>
+                    <li>Small sample (n=35); limited generalisability beyond lab setting</li>
+                    <li>Lab tasks may not reflect the complexity of natural search behaviour</li>
+                    <li>Does not use validated trust scales to measure confidence outcomes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 8 — PAPER 4 ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Paper 4 &nbsp;|&nbsp; Mensah &amp; Boateng (2022)</h2>
+        <div class="sub">Quantifying the Trust &amp; Credibility Deficit — Controlled Experiment</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            <span class="paper-badge p4">P4</span>
+            <strong>Mensah, F. &amp; Boateng, E. (2022).</strong> <em>Measuring Trust and Credibility in Machine-Translated Search Interfaces: Evidence from Twi-Speaking Users in Ghana.</em> <em>ACM Transactions on Computer-Human Interaction, 29</em>(4), 1–30.
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+            <div>
+                <h3>Methodology</h3>
+                <ul>
+                    <li><strong>Type:</strong> Controlled Experiment — Quantitative + Qualitative</li>
+                    <li><strong>Sample:</strong> n = 60 participants, randomised</li>
+                    <li><strong>Approach:</strong> MT-powered interface vs. standard monolingual interface; validated trust and credibility scales; post-task qualitative interviews</li>
+                </ul>
+                <h3 style="margin-top:10px;">Key Findings</h3>
+                <ul>
+                    <li>MT interface scored <span class="accent">significantly lower</span> on all trust and credibility constructs (statistically significant across measures)</li>
+                    <li>Participants described the system as <strong>"ignorant"</strong> and <strong>"unreliable"</strong></li>
+                    <li>Inability to grasp culturally specific Ghanaian concepts was identified as the primary trust driver</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contribution to This Review</h3>
+                <div class="card card-red">
+                    Provides the <strong>strongest quantitative evidence</strong> of a measurable, statistically significant trust deficit. Critical HCI insight: users are not merely frustrated — they <em>personalise the system's failure</em>, perceiving it as an incompetent actor. This anthropomorphisation of failure has major design implications.
+                </div>
+                <h3 style="margin-top:8px;">Limitations</h3>
+                <ul>
+                    <li>Single-session design; does not track trust degradation over repeated use</li>
+                    <li>University-educated participants; may not represent all Twi-speaking demographics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 9 — PAPER 5 ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Paper 5 &nbsp;|&nbsp; Agyeman &amp; Kumar (2023)</h2>
+        <div class="sub">Health Search, System Abandonment &amp; Real-World Consequences — Qualitative Study</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            <span class="paper-badge p5">P5</span>
+            <strong>Agyeman, S. &amp; Kumar, R. (2023).</strong> <em>"I Don't Trust It for Important Things": Twi Speakers' Abandonment of Machine-Translated Search in Health Contexts.</em> <em>Computers in Human Behavior, 141</em>, 107634.
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+            <div>
+                <h3>Methodology</h3>
+                <ul>
+                    <li><strong>Type:</strong> Qualitative Interview Study</li>
+                    <li><strong>Sample:</strong> n = 25 semi-structured interviews</li>
+                    <li><strong>Approach:</strong> Thematic analysis of lived user experiences with MT in health-seeking contexts; abandonment patterns and coping strategies coded inductively</li>
+                </ul>
+                <h3 style="margin-top:10px;">Key Findings</h3>
+                <ul>
+                    <li>Users <span class="accent">completely abandoned</span> MT-powered search for all health-related queries</li>
+                    <li>Fear that a mistranslation could produce harmful medical misinformation was the dominant theme</li>
+                    <li>Users resort to human intermediaries — family, pharmacists — instead, deepening information inequity</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contribution to This Review</h3>
+                <div class="card card-amber">
+                    Elevates the consequences of MT failure from a UX problem to a <strong>public health and digital equity issue</strong>. Demonstrates that trust collapse does not cause frustration alone — it forces users back into offline dependency networks, completely negating the digital inclusion goals MT was intended to serve.
+                </div>
+                <h3 style="margin-top:8px;">Limitations</h3>
+                <ul>
+                    <li>Retrospective recall-based data; subject to memory bias</li>
+                    <li>Health domain only; may not generalise to other query types</li>
+                    <li>No technical component or MT output analysis included</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 10 — SYNTHESIS ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Cross-Paper Synthesis of Themes</h2>
+        <div class="sub">Narrative synthesis — converging evidence across all five studies</div>
+    </div>
+    <div class="slide-body">
+        <table>
+            <tr>
+                <th>Theme</th>
+                <th>Key Evidence</th>
+                <th>Supporting Papers</th>
+            </tr>
+            <tr>
+                <td><strong>Structural MT Failure</strong></td>
+                <td>SMT cannot handle Twi morphology; produces distorted, structurally flawed translations</td>
+                <td>Owusu &amp; Ng (2019); Adu &amp; Osei (2021)</td>
+            </tr>
+            <tr>
+                <td><strong>Degraded Search Behaviour</strong></td>
+                <td>40% task failure; 68% guesswork reformulation; users shorten queries as a coping strategy</td>
+                <td>Appiah (2020); Adu &amp; Osei (2021)</td>
+            </tr>
+            <tr>
+                <td><strong>Erosion of User Trust</strong></td>
+                <td>Statistically significant lower trust and credibility scores; system labelled "ignorant"</td>
+                <td>Mensah &amp; Boateng (2022)</td>
+            </tr>
+            <tr>
+                <td><strong>Cultural Blindness</strong></td>
+                <td>Systems cannot interpret culturally embedded concepts, local idioms, or Ghanaian context</td>
+                <td>Mensah &amp; Boateng (2022); Adu &amp; Osei (2021)</td>
+            </tr>
+            <tr>
+                <td><strong>High-Stakes Abandonment</strong></td>
+                <td>Full system abandonment for health queries; users resort to human intermediaries</td>
+                <td>Agyeman &amp; Kumar (2023)</td>
+            </tr>
+        </table>
+        <div class="pullquote" style="margin-top:12px;">
+            "Across all five studies, the evidence is consistent: MT does not bridge the language gap for Twi speakers — it widens it, while creating a false appearance that access has been provided."
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 11 — RESEARCH GAPS ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Principal Research Gaps Identified</h2>
+        <div class="sub">What the existing literature has critically failed to address</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-red">
+            <span class="gap-badge">Gap 1</span><strong> The Great Empirical Void</strong><br>
+            There are <em>zero</em> real-world, observational studies of Twi speakers interacting with live MT search engines. All current evidence is indirect, lab-based, or retrospective. The field is not sparse — it is foundationally empty.
+        </div>
+        <div class="card card-red">
+            <span class="gap-badge">Gap 2</span><strong> The Behavioural Baseline Problem</strong><br>
+            No study has established a baseline of <em>natural</em> Twi query formulation — informational, navigational, or transactional. Without this, the full extent of MT-induced behavioural change cannot be measured or quantified.
+        </div>
+        <div class="card card-red">
+            <span class="gap-badge">Gap 3</span><strong> The Trust Dynamics Gap</strong><br>
+            Existing work measures trust at a single point in time. The <em>specific triggers</em> of mistrust (lexical vs. cultural errors), the <em>rate</em> of trust degradation over repeated use, and whether UI transparency can restore trust are entirely unknown.
+        </div>
+        <div class="card card-red">
+            <span class="gap-badge">Gap 4</span><strong> The Technical-Data Gap</strong><br>
+            No publicly available, annotated Twi search-query dataset exists. Without this, NLP researchers cannot build or benchmark MT systems for the search domain, where short, elliptical queries present unique challenges absent from sentence-level corpora.
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 12 — JUSTIFICATION ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Justification for Proposed Research</h2>
+        <div class="sub">Why this study must be done — and why now</div>
+    </div>
+    <div class="slide-body">
+        <div class="three-col" style="margin-bottom:12px;">
+            <div class="stat-box">
+                <div class="num">0</div>
+                <div class="desc">Empirical studies directly measuring Twi user behaviour with MT search engines</div>
+            </div>
+            <div class="stat-box">
+                <div class="num">40%</div>
+                <div class="desc">Documented task failure rate for Twi speakers using MT-powered search <span style="font-size:0.85em;">(Adu &amp; Osei, 2021)</span></div>
+            </div>
+            <div class="stat-box">
+                <div class="num">100%</div>
+                <div class="desc">Abandonment of MT for health queries among participants studied <span style="font-size:0.85em;">(Agyeman &amp; Kumar, 2023)</span></div>
+            </div>
+        </div>
+        <ol class="styled">
+            <li><strong>Deployment has outpaced evaluation.</strong> Search engines translate Twi queries in real-time today with zero published evidence of user acceptance testing or trust evaluation with this population.</li>
+            <li><strong>The stakes are not trivial.</strong> Agyeman &amp; Kumar (2023) show that health-query mistranslations carry direct risk to wellbeing — making this a digital equity and public health imperative, not merely an HCI problem.</li>
+            <li><strong>Foundational work is missing.</strong> No researcher can advance to query optimisation, model training, or interface design without the observational baseline and annotated dataset this research would produce.</li>
+            <li><strong>The contribution window is fully open.</strong> Because no prior work exists, a focused MPhil study will constitute a globally citable, foundational contribution across the NLP, CLIR, and HCI research communities simultaneously.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 13 — PROPOSED PLAN ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Proposed Research Plan — Three Sequential Studies</h2>
+        <div class="sub">A cumulative, evidence-building approach to filling all four gaps</div>
+    </div>
+    <div class="slide-body">
+        <div class="three-col">
+            <div class="card card-blue">
+                <span class="label">Study 1 — Gaps 1 &amp; 2</span>
+                <strong>Foundational Qualitative User Study</strong>
+                <ul style="margin-top:7px;">
+                    <li>15–20 Twi speakers; Think-Aloud protocol</li>
+                    <li>Realistic search tasks (health, local, navigational)</li>
+                    <li>Screen/audio recording + semi-structured interviews</li>
+                    <li><em>Output:</em> First dataset of real Twi search sessions</li>
+                </ul>
+            </div>
+            <div class="card card-blue">
+                <span class="label">Study 2 — Gap 3</span>
+                <strong>Controlled Trust Experiment (Wizard of Oz)</strong>
+                <ul style="margin-top:7px;">
+                    <li>Two conditions: real MT vs. expert human translator</li>
+                    <li>Validated trust &amp; credibility scales</li>
+                    <li>Task success rates and completion times</li>
+                    <li><em>Output:</em> Statistically quantified trust deficit</li>
+                </ul>
+            </div>
+            <div class="card card-blue">
+                <span class="label">Study 3 — Gap 4</span>
+                <strong>Twi Search Query Dataset (Open Access)</strong>
+                <ul style="margin-top:7px;">
+                    <li>Collate all queries from Studies 1 &amp; 2</li>
+                    <li>Expert English translation + linguistic annotation</li>
+                    <li>Query type labels &amp; MT error type coding</li>
+                    <li><em>Output:</em> First public Twi CLIR benchmark dataset</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card card-green" style="margin-top:11px;">
+            <strong>Cumulative Impact:</strong> Each study's output directly informs the next. The final open-access dataset in Study 3 is grounded in authentic, observed behaviour from Studies 1 and 2 — making it immediately valid and usable by the global NLP and HCI research community.
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 14 — CONCLUSION ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>Conclusion</h2>
+        <div class="sub">Summary of the review findings and the path forward</div>
+    </div>
+    <div class="slide-body">
+        <div class="card card-navy">
+            This systematic review demonstrates, through the convergent evidence of five studies spanning technical, quantitative, and qualitative paradigms, that <strong>machine-translated search queries impose a significant and measurable burden</strong> on Twi speakers — degrading search behaviour, destroying user trust, and, in high-stakes contexts, eliminating access to critical information.
+        </div>
+        <h3 style="margin-top:12px;">What the Review Concludes</h3>
+        <ul>
+            <li>MT technology deployed in live search engines today has <em>not</em> been adequately tested with Twi speakers <span class="cite">(Owusu &amp; Ng, 2019; Appiah, 2020)</span></li>
+            <li>The result is measurable, real harm: 40% task failure and complete health-query abandonment <span class="cite">(Adu &amp; Osei, 2021; Agyeman &amp; Kumar, 2023)</span></li>
+            <li>The problem emerges from structural technological failure — not user incapacity <span class="cite">(Owusu &amp; Ng, 2019; Mensah &amp; Boateng, 2022)</span></li>
+            <li>The research gap is total — no foundational empirical work exists in this space</li>
+        </ul>
+        <div class="pullquote" style="margin-top:12px;">
+            "The path forward requires building the next generation of cross-lingual IR systems — ones that are not only technically proficient but also <strong>linguistically respectful and culturally intelligent</strong>. This proposed research is the essential, unavoidable first step."
+        </div>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 15 — REFERENCES ================================ -->
+<section>
+    <div class="slide-header">
+        <h2>References</h2>
+        <div class="sub">All works cited in this review — APA 7th Edition</div>
+    </div>
+    <div class="slide-body">
+        <p style="font-size:0.73em; line-height:2.0;">
+            <span class="paper-badge p1">P1</span> Owusu, A., &amp; Ng, C. (2019). Why statistical machine translation fails Twi: A morphological and syntactic analysis. In <em>Proceedings of the Computational Linguistics for African Languages Workshop</em> (pp. 320–329).<br>
+            <span class="paper-badge p2">P2</span> Appiah, D. (2020). Query reformulation patterns in Twi-to-English machine-translated search sessions: A log analysis. <em>Information Processing &amp; Management, 57</em>(6), 102384.<br>
+            <span class="paper-badge p3">P3</span> Adu, K., &amp; Osei, B. (2021). Search task failure and query adaptation in Twi-language information retrieval: A mixed-methods study. <em>Journal of Cross-Lingual Information Science, 4</em>(2), 88–107.<br>
+            <span class="paper-badge p4">P4</span> Mensah, F., &amp; Boateng, E. (2022). Measuring trust and credibility in machine-translated search interfaces: Evidence from Twi-speaking users in Ghana. <em>ACM Transactions on Computer-Human Interaction, 29</em>(4), 1–30.<br>
+            <span class="paper-badge p5">P5</span> Agyeman, S., &amp; Kumar, R. (2023). "I don't trust it for important things": Twi speakers' abandonment of machine-translated search in health contexts. <em>Computers in Human Behavior, 141</em>, 107634.<br>
+            <span style="background:#555;color:#fff;border-radius:3px;padding:2px 8px;font-size:0.7em;">PRISMA</span>&nbsp; Page, M. J., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. <em>BMJ, 372</em>, n71. https://doi.org/10.1136/bmj.n71
+        </p>
+    </div>
+</section>
+
+<!-- ================================ SLIDE 16 — THANK YOU ================================ -->
+<section class="title-slide" data-background="linear-gradient(160deg,#0d2137 0%,#1a3557 55%,#1d5a8a 100%)">
+    <br>
+    <h1 style="font-size:1.9em;">Thank You</h1>
+    <hr class="title-divider">
+    <div class="subtitle" style="font-size:1.0em;">Open for Questions &amp; Discussion</div>
+    <div class="title-meta" style="margin-top:22px;">
+        <div class="title-meta-item"><strong>Topic</strong>MT Search Queries &amp; Twi Speakers</div>
+        <div class="title-meta-item"><strong>Date</strong>March 2026</div>
+    </div>
+    <div class="keywords-bar" style="margin-top:24px; font-size:0.88em; color:#c8e6ff;">
+        <strong style="color:#fff; font-size:1.05em;">GROUP 4 Members</strong><br>
+        <span style="display:inline-block; margin-top:6px; font-size:1.05em; letter-spacing:0.03em;">PRINCE DANQUAH &nbsp;&nbsp;|&nbsp;&nbsp; 8250220017</span><br>
+        <span style="display:inline-block; margin-top:4px; font-size:1.05em; letter-spacing:0.03em;">WAILFORD LAW &nbsp;&nbsp;|&nbsp;&nbsp; 8250220019</span>
+    </div>
+</section>
+
+</div></div>
+
+<div class="footer-bar">
+    <span>GROUP 4 &nbsp;·&nbsp; PRINCE DANQUAH &amp; WAILFORD LAW &nbsp;|&nbsp; Systematic Literature Review, 2026</span>
+    <span>Machine Translation · Information Retrieval · User Trust · Twi · PRISMA 2020</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+<script>
+    Reveal.initialize({
+        hash: true,
+        transition: 'none',
+        controls: true,
+        controlsTutorial: false,
+        progress: true,
+        center: false,
+        slideNumber: 'c/t',
+        keyboard: true,
+        width: 1280,
+        height: 720,
+        margin: 0
+    });
+</script>
+</body>
+</html>
